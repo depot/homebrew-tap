@@ -5,13 +5,13 @@
 class Depot < Formula
   desc "The official CLI for Depot."
   homepage "https://depot.dev"
-  version "2.103.40"
+  version "2.103.41"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/depot/cli/releases/download/v2.103.40/depot_2.103.40_darwin_arm64.tar.gz"
-      sha256 "98ba90e231136128a36b9f1c553fa72ab05e499a487351ef74ce93009f5ea873"
+      url "https://github.com/depot/cli/releases/download/v2.103.41/depot_2.103.41_darwin_arm64.tar.gz"
+      sha256 "3fab227284d6dd07b5d123756b4b7c571dbc2fef7a0a3962ca6d71b3ba4a92aa"
 
       def install
         bin.install "bin/depot"
@@ -26,8 +26,8 @@ class Depot < Formula
       end
     end
     if Hardware::CPU.intel?
-      url "https://github.com/depot/cli/releases/download/v2.103.40/depot_2.103.40_darwin_amd64.tar.gz"
-      sha256 "835189ba5a0b6eafd6c5c243885032c41b6b5bf11a9a3fc356ec98dee07e0808"
+      url "https://github.com/depot/cli/releases/download/v2.103.41/depot_2.103.41_darwin_amd64.tar.gz"
+      sha256 "6fec6fc1fef5e3f8d5be7447b5bf568b564c447869d5763209fc67e9ad2831b4"
 
       def install
         bin.install "bin/depot"
@@ -45,8 +45,8 @@ class Depot < Formula
 
   on_linux do
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/depot/cli/releases/download/v2.103.40/depot_2.103.40_linux_armv6.tar.gz"
-      sha256 "470d79a36f70ac192b104f34bc2f5c8c331930130c83bded672f00af3fe17cc3"
+      url "https://github.com/depot/cli/releases/download/v2.103.41/depot_2.103.41_linux_armv6.tar.gz"
+      sha256 "59c9347e8e28173b1114dda8dd4c368661e5b0213014cf4c75041ea374fa7505"
 
       def install
         bin.install "bin/depot"
@@ -61,8 +61,8 @@ class Depot < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/depot/cli/releases/download/v2.103.40/depot_2.103.40_linux_arm64.tar.gz"
-      sha256 "670ba605e3795afcf52a147fe7aa1022d309570a9bd06c6a559d004fbc62d0f3"
+      url "https://github.com/depot/cli/releases/download/v2.103.41/depot_2.103.41_linux_arm64.tar.gz"
+      sha256 "445fba718c40bef12ca9a05c7bc14e91f4186577b2ab65046339ac6cae0e6403"
 
       def install
         bin.install "bin/depot"
@@ -77,8 +77,8 @@ class Depot < Formula
       end
     end
     if Hardware::CPU.intel?
-      url "https://github.com/depot/cli/releases/download/v2.103.40/depot_2.103.40_linux_amd64.tar.gz"
-      sha256 "cbf85b9ae8ed6ec2626630d17a445aaf2c04e37c94f9ee88d1acb944d9f072bd"
+      url "https://github.com/depot/cli/releases/download/v2.103.41/depot_2.103.41_linux_amd64.tar.gz"
+      sha256 "91bea4490f11931505868078858eb4d042c950bdd3a26bd508e58197e0170722"
 
       def install
         bin.install "bin/depot"
