@@ -5,13 +5,13 @@
 class Depot < Formula
   desc "The official CLI for Depot."
   homepage "https://depot.dev"
-  version "2.103.47"
+  version "2.103.48"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/depot/cli/releases/download/v2.103.47/depot_2.103.47_darwin_arm64.tar.gz"
-      sha256 "0525a7f74ee44e80a675a1b34b542e3beb619de2aef99b2521d12359e0206fb8"
+      url "https://github.com/depot/cli/releases/download/v2.103.48/depot_2.103.48_darwin_arm64.tar.gz"
+      sha256 "781f3dad8130648848b513584ef0eb9b28db866f982246e419b47ce7462971bd"
 
       def install
         bin.install "bin/depot"
@@ -26,8 +26,8 @@ class Depot < Formula
       end
     end
     if Hardware::CPU.intel?
-      url "https://github.com/depot/cli/releases/download/v2.103.47/depot_2.103.47_darwin_amd64.tar.gz"
-      sha256 "7052722cee87d64663f81a1eab791772d216e2763c087a95cae409db2b609109"
+      url "https://github.com/depot/cli/releases/download/v2.103.48/depot_2.103.48_darwin_amd64.tar.gz"
+      sha256 "b21d4897654029a78066c22fe3add0a288aca7349dd7a35a46ca6c6e31094c00"
 
       def install
         bin.install "bin/depot"
@@ -45,24 +45,8 @@ class Depot < Formula
 
   on_linux do
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/depot/cli/releases/download/v2.103.47/depot_2.103.47_linux_armv6.tar.gz"
-      sha256 "9cd68a2eeb48dab4a3af99566a12c01bdb6c201b115b4aa9f54dd3499bd86eb4"
-
-      def install
-        bin.install "bin/depot"
-
-        bash_comp = Utils.safe_popen_read("#{bin}/depot", "completion", "bash")
-        fish_comp = Utils.safe_popen_read("#{bin}/depot", "completion", "fish")
-        zsh_comp = Utils.safe_popen_read("#{bin}/depot", "completion", "zsh")
-
-        (bash_completion/"depot").write bash_comp
-        (fish_completion/"depot.fish").write fish_comp
-        (zsh_completion/"_depot").write zsh_comp
-      end
-    end
-    if Hardware::CPU.intel?
-      url "https://github.com/depot/cli/releases/download/v2.103.47/depot_2.103.47_linux_amd64.tar.gz"
-      sha256 "3fe2d56dee81e3518a153c188c23dc6a52b991c86d185510e9859b9d618a41cb"
+      url "https://github.com/depot/cli/releases/download/v2.103.48/depot_2.103.48_linux_armv6.tar.gz"
+      sha256 "7146f45616a43fce9bcfb2e694e1532e376ceb9c744b7b33c95ee39b9061572b"
 
       def install
         bin.install "bin/depot"
@@ -77,8 +61,24 @@ class Depot < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/depot/cli/releases/download/v2.103.47/depot_2.103.47_linux_arm64.tar.gz"
-      sha256 "9a9b28fc546e00ab2c949e60622396d87bef10c2a51f7bea9b8d693715621867"
+      url "https://github.com/depot/cli/releases/download/v2.103.48/depot_2.103.48_linux_arm64.tar.gz"
+      sha256 "d642ba9e7df2cd4e07d2adc16f2359d8e9f1c45afe5b68452badea7411abbb3a"
+
+      def install
+        bin.install "bin/depot"
+
+        bash_comp = Utils.safe_popen_read("#{bin}/depot", "completion", "bash")
+        fish_comp = Utils.safe_popen_read("#{bin}/depot", "completion", "fish")
+        zsh_comp = Utils.safe_popen_read("#{bin}/depot", "completion", "zsh")
+
+        (bash_completion/"depot").write bash_comp
+        (fish_completion/"depot.fish").write fish_comp
+        (zsh_completion/"_depot").write zsh_comp
+      end
+    end
+    if Hardware::CPU.intel?
+      url "https://github.com/depot/cli/releases/download/v2.103.48/depot_2.103.48_linux_amd64.tar.gz"
+      sha256 "12a429bdf0ba2bfb7aed78ebe5e7b4b34057621b92b42cda5c9e1b82cabf572a"
 
       def install
         bin.install "bin/depot"
